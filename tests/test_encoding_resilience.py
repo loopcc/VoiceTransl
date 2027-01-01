@@ -118,11 +118,11 @@ class LocalModelPlanTests(unittest.TestCase):
         self.assertEqual(plan['asr'], 'asr-haas-f16')
         self.assertEqual(plan['aligner'], 'aligner-q4')
 
-    def test_16gb_card_gets_the_q6k_set(self):
+    def test_16gb_card_also_uses_iq4xs_with_f16_aligner(self):
         import app
 
         plan = app.recommend_local_models(16376)
-        self.assertEqual(plan['translation'], 'sakura-q6k')
+        self.assertEqual(plan['translation'], 'sakura-iq4xs')
         self.assertEqual(plan['asr'], 'asr-haas-f16')
         self.assertEqual(plan['aligner'], 'aligner-f16')
 
