@@ -10,7 +10,10 @@ a = Analysis(
     hookspath=[],
     hooksconfig={},
     runtime_hooks=[],
-    excludes=['torch','onnx','onnxruntime','librosa','soundfile'],
+    # numba/llvmlite are only reached through pandas' optional JIT, and pandas itself is
+    # only imported optionally (tqdm helper, openai extras, fsspec); none are used at runtime.
+    # Dropping them keeps the bundled Windows release zip below the size limit.
+    excludes=['torch','onnx','onnxruntime','librosa','soundfile','numba','llvmlite','pandas'],
     noarchive=False,
     optimize=0,
 )

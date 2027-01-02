@@ -10,7 +10,9 @@ a = Analysis(
     hookspath=[],
     hooksconfig={},
     runtime_hooks=[],
-    excludes=['PyQt-Fluent-Widgets', 'PyQt5', 'torch', 'torchaudio'],
+    # separate.py only uses librosa (numpy/scipy/numba/llvmlite/soxr), soundfile and
+    # onnxruntime; pandas/PIL/sklearn/pydantic_core are collected transitively but unused.
+    excludes=['PyQt-Fluent-Widgets', 'PyQt5', 'torch', 'torchaudio', 'pandas', 'PIL', 'sklearn', 'pydantic', 'pydantic_core'],
     noarchive=False,
     optimize=0,
 )

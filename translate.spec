@@ -10,7 +10,9 @@ a = Analysis(
     hookspath=[],
     hooksconfig={},
     runtime_hooks=[],
-    excludes=['torch', 'onnxruntime', 'PyQt-Fluent-Widgets','PyQt5'],
+    # numba/llvmlite (pandas' optional JIT), pandas, scipy (only via pandas) and PIL
+    # (only via openpyxl/pygments guarded image formatters) are unused by GalTransl.
+    excludes=['torch', 'onnxruntime', 'PyQt-Fluent-Widgets','PyQt5','numba','llvmlite','pandas','scipy','PIL'],
     noarchive=False,
     optimize=0,
 )
